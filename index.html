@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#11100e" />
+  <meta name="description" content="نموذج تصوري لمنيو غلوريا الذكي مع الطلب من الطاولة وحجز الطاولات." />
+  <title>Glorya | تجربة الطعام الذكية</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="demo-ribbon">نموذج تصوري غير رسمي — الأسعار تجريبية</div>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="غلوريا">
+      <img src="assets/logo.jpg" alt="شعار غلوريا" />
+      <span>
+        <strong>GLORYA</strong>
+        <small>CAFE &amp; RESTAURANT</small>
+      </span>
+    </a>
+    <nav class="desktop-nav" aria-label="التنقل الرئيسي">
+      <a href="#breakfast">فطور غلوريا</a>
+      <a href="#menu">المنيو</a>
+      <a href="#reservation">حجز طاولة</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+    <div class="header-actions">
+      <a class="waiter-link" href="waiter.html" target="_blank" rel="noopener">تجربة شاشة النادل</a>
+      <button class="cart-button" id="openCart" type="button" aria-label="فتح الطلب">
+        <span class="icon" aria-hidden="true">🛎️</span>
+        <span class="cart-label">طلب الطاولة</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content reveal">
+        <span class="eyebrow">تجربة غلوريا الذكية</span>
+        <h1>منيو أنيق، طلب من طاولتك، وحجز خلال ثوانٍ</h1>
+        <p>اكتشف أصناف غلوريا، أضف طلبك من خلال رمز الطاولة، وسيقوم النادل بتأكيده قبل إرساله للتحضير.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#menu">تصفح المنيو</a>
+          <a class="btn btn-ghost" href="#reservation">احجز طاولة</a>
+        </div>
+        <div class="hero-meta">
+          <span>📍 حلب — الشهباء</span>
+          <span>☎️ 0952623344</span>
+          <span>☀️ الفطور 9:00–1:30</span>
+        </div>
+      </div>
+      <aside class="table-card reveal" aria-label="بيانات الطاولة الحالية">
+        <span class="table-label">أنت تطلب الآن من</span>
+        <strong id="heroTable">الطاولة 7</strong>
+        <span class="table-hint">يتم تأكيد الطلب من النادل قبل التحضير</span>
+      </aside>
+      <a class="scroll-cue" href="#breakfast" aria-label="انتقل إلى عروض الفطور">⌄</a>
+    </section>
+
+    <section class="experience-strip" aria-label="مميزات التجربة">
+      <article><span>01</span><div><strong>تصفح أسرع</strong><small>بحث وأقسام واضحة بدل تقليب صور الهايلايت</small></div></article>
+      <article><span>02</span><div><strong>طلب من الطاولة</strong><small>سلة واضحة مع ملاحظات ورقم الطاولة</small></div></article>
+      <article><span>03</span><div><strong>تأكيد النادل</strong><small>لا يدخل أي طلب للتحضير قبل مراجعته</small></div></article>
+      <article><span>04</span><div><strong>حجز أسهل</strong><small>طلب حجز مباشر مع الوقت وعدد الأشخاص</small></div></article>
+    </section>
+
+    <section class="breakfast section" id="breakfast">
+      <div class="section-heading reveal">
+        <div>
+          <span class="eyebrow dark">صباحات غلوريا</span>
+          <h2>باكجات فطور من 9:00 صباحاً حتى 1:30 ظهراً</h2>
+        </div>
+        <div class="availability" id="breakfastStatus"><span></span> متاح ضمن وقت الفطور</div>
+      </div>
+
+      <div class="breakfast-layout">
+        <article class="breakfast-feature reveal">
+          <img src="assets/breakfast-oriental.jpg" alt="فطور شرقي في غلوريا" />
+          <div class="feature-gradient"></div>
+          <div class="feature-copy">
+            <span>باكج اليوم</span>
+            <h3>فطور غلوريا الشرقي</h3>
+            <p>تشكيلة لبنة وجبنة وزيتون وخضار مع فتة ومشروب ساخن.</p>
+            <button class="btn btn-light quick-add" type="button" data-item="b1">أضف الباكج إلى الطلب</button>
+          </div>
+        </article>
+
+        <div class="breakfast-cards" id="breakfastCards"></div>
+      </div>
+    </section>
+
+    <section class="menu section" id="menu">
+      <div class="section-heading reveal">
+        <div>
+          <span class="eyebrow dark">منيو غلوريا</span>
+          <h2>اختر ما يناسب مزاجك</h2>
+          <p>الأسعار والمحتوى في هذا النموذج توضيحية لعرض آلية النظام.</p>
+        </div>
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="menuSearch" type="search" placeholder="ابحث عن صنف..." autocomplete="off" />
+        </label>
+      </div>
+
+      <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="أقسام المنيو"></div>
+      <div class="menu-grid" id="menuGrid"></div>
+      <div class="empty-state" id="emptyState" hidden>لا توجد أصناف مطابقة للبحث.</div>
+    </section>
+
+    <section class="order-flow section dark-section">
+      <div class="section-heading light reveal">
+        <div>
+          <span class="eyebrow">كيف يعمل الطلب؟</span>
+          <h2>ثلاث خطوات، والنادل يبقى صاحب التأكيد</h2>
+        </div>
+      </div>
+      <div class="flow-grid">
+        <article class="reveal"><span>1</span><h3>امسح رمز الطاولة</h3><p>يفتح المنيو ويظهر رقم طاولتك تلقائياً.</p></article>
+        <article class="reveal"><span>2</span><h3>أضف الأصناف</h3><p>حدد الكمية واكتب أي ملاحظة قبل الإرسال.</p></article>
+        <article class="reveal"><span>3</span><h3>النادل يؤكد الطلب</h3><p>يصل الطلب للنادل ليؤكده ثم يرسله للتحضير.</p></article>
+      </div>
+    </section>
+
+    <section class="reservation section" id="reservation">
+      <div class="reservation-photo reveal">
+        <img src="assets/crepe.jpg" alt="جلسة في غلوريا" />
+        <div class="reservation-photo-copy">
+          <span class="eyebrow">موعدك في غلوريا</span>
+          <h2>احجز طاولتك قبل الوصول</h2>
+          <p>أرسل طلب الحجز، وسيقوم فريق غلوريا بالتواصل معك لتأكيد الموعد.</p>
+        </div>
+      </div>
+
+      <form class="reservation-form reveal" id="reservationForm">
+        <div class="form-heading">
+          <span>طلب حجز</span>
+          <strong>بيانات الزيارة</strong>
+        </div>
+        <div class="field-grid">
+          <label>الاسم الكامل<input name="name" required placeholder="مثال: سارة أحمد" /></label>
+          <label>رقم الهاتف<input name="phone" required inputmode="tel" placeholder="09xxxxxxxx" /></label>
+          <label>التاريخ<input name="date" required type="date" /></label>
+          <label>الوقت<select name="time" required><option value="">اختر الوقت</option><option>09:00</option><option>10:30</option><option>12:00</option><option>13:30</option><option>15:00</option><option>17:00</option><option>19:00</option><option>21:00</option></select></label>
+          <label>عدد الأشخاص<select name="guests" required><option value="">اختر العدد</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7+</option></select></label>
+          <label>نوع الجلسة<select name="area" required><option value="">اختر الجلسة</option><option>داخلية</option><option>خارجية</option><option>لا فرق</option></select></label>
+        </div>
+        <label>ملاحظة<textarea name="note" rows="3" placeholder="مناسبة خاصة، كرسي أطفال، أو أي تفصيل آخر"></textarea></label>
+        <button class="btn btn-primary full" type="submit">إرسال طلب الحجز</button>
+        <small>الحجز لا يصبح مؤكداً إلا بعد تواصل فريق المطعم.</small>
+      </form>
+    </section>
+
+    <section class="contact section" id="contact">
+      <div>
+        <span class="eyebrow dark">زورونا</span>
+        <h2>Glorya Cafe &amp; Restaurant</h2>
+        <p>حلب — الشهباء. تجربة تجمع الحداثة والأناقة.</p>
+      </div>
+      <div class="contact-actions">
+        <a class="btn btn-outline" href="tel:0952623344">اتصال للحجز</a>
+        <a class="btn btn-outline" href="https://maps.app.goo.gl/ZEn8u1wv2GTvDJ9o9?g_st=ac" target="_blank" rel="noopener">فتح الموقع</a>
+        <a class="btn btn-outline" href="https://www.instagram.com/glorya.sy" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="brand footer-brand">
+      <img src="assets/logo.jpg" alt="" />
+      <span><strong>GLORYA</strong><small>SMART DINING DEMO</small></span>
+    </div>
+    <p>نموذج تصوري غير رسمي أُعد لأغراض العرض فقط. الأسعار والمحتوى التشغيلي تجريبيان.</p>
+  </footer>
+
+  <div class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <button class="drawer-backdrop" id="closeCartBackdrop" type="button" aria-label="إغلاق السلة"></button>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <div class="drawer-header">
+        <div><span>طلب الطاولة</span><strong id="cartTitle">الطاولة 7</strong></div>
+        <button id="closeCart" type="button" aria-label="إغلاق">×</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-empty" id="cartEmpty">
+        <span>🛎️</span>
+        <strong>طلبك فارغ</strong>
+        <p>أضف الأصناف التي تريدها ثم أرسل الطلب للنادل.</p>
+      </div>
+      <div class="cart-summary" id="cartSummary">
+        <label>ملاحظة عامة<textarea id="orderNote" rows="2" placeholder="مثلاً: يرجى تقديم المشروبات أولاً"></textarea></label>
+        <div><span>الإجمالي التجريبي</span><strong id="cartTotal">0 ل.س</strong></div>
+        <button class="btn btn-primary full" id="submitOrder" type="button">إرسال الطلب للنادل</button>
+        <small>سيصل الطلب بحالة «بانتظار التأكيد» ولن يبدأ التحضير قبل تأكيد النادل.</small>
+      </div>
+    </aside>
+  </div>
+
+  <div class="item-modal" id="itemModal" aria-hidden="true">
+    <button class="modal-backdrop" id="closeItemBackdrop" type="button" aria-label="إغلاق"></button>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalName">
+      <button class="modal-close" id="closeItem" type="button" aria-label="إغلاق">×</button>
+      <img id="modalImage" alt="" />
+      <div class="modal-content">
+        <span class="modal-category" id="modalCategory"></span>
+        <h3 id="modalName"></h3>
+        <p id="modalDescription"></p>
+        <strong class="modal-price" id="modalPrice"></strong>
+        <label>الكمية<div class="quantity-picker"><button id="qtyMinus" type="button">−</button><span id="modalQty">1</span><button id="qtyPlus" type="button">+</button></div></label>
+        <label>ملاحظة على الصنف<textarea id="itemNote" rows="2" placeholder="بدون بصل، الصوص جانباً..."></textarea></label>
+        <button class="btn btn-primary full" id="confirmAdd" type="button">إضافة إلى الطلب</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="success-modal" id="successModal" aria-hidden="true">
+    <button class="modal-backdrop" id="closeSuccessBackdrop" type="button" aria-label="إغلاق"></button>
+    <section class="success-card" role="dialog" aria-modal="true">
+      <div class="success-check">✓</div>
+      <span id="successEyebrow">تم الإرسال</span>
+      <h3 id="successTitle">تم إرسال طلبك إلى النادل</h3>
+      <p id="successText">سيقوم النادل بمراجعته وتأكيده خلال لحظات.</p>
+      <div class="success-actions">
+        <button class="btn btn-primary" id="closeSuccess" type="button">متابعة</button>
+        <a class="btn btn-outline" id="openWaiterAfter" href="waiter.html" target="_blank" rel="noopener">شاهد الطلب عند النادل</a>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <nav class="mobile-nav" aria-label="التنقل على الموبايل">
+    <a href="#top"><span>⌂</span>الرئيسية</a>
+    <a href="#menu"><span>☰</span>المنيو</a>
+    <button id="mobileCart" type="button"><span>🛎️</span>طلبك<em id="mobileCartCount">0</em></button>
+    <a href="#reservation"><span>◷</span>الحجز</a>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>

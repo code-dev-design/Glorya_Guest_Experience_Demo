@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#11100e" />
+  <title>Glorya | شاشة النادل</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body{background:#ece4d8;min-height:100vh;padding:28px}.waiter-shell{max-width:1280px;margin:auto}.waiter-top{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:24px}.waiter-brand{color:#171510}.waiter-brand small{color:#88785f}.waiter-top-actions{display:flex;gap:10px}.waiter-top-actions a,.waiter-top-actions button{border:1px solid rgba(30,25,18,.15);background:#fffaf2;border-radius:999px;padding:10px 15px;cursor:pointer}.waiter-hero{background:#15130f;color:white;border-radius:28px;padding:32px;display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:20px}.waiter-hero h1{font-size:clamp(35px,5vw,65px);margin:5px 0 0}.live-dot{display:inline-flex;align-items:center;gap:8px;color:#dbc49e;font-size:12px}.live-dot::before{content:"";width:8px;height:8px;background:#4fbd72;border-radius:50%;box-shadow:0 0 0 6px rgba(79,189,114,.12)}.dashboard-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}.stat{background:#fffaf2;border-radius:20px;padding:20px;border:1px solid rgba(46,34,19,.08)}.stat span{color:#8b806f;font-size:11px}.stat strong{display:block;font-size:30px;margin-top:3px}.waiter-tabs{display:flex;gap:8px;margin:22px 0;overflow:auto}.waiter-tabs button{border:1px solid rgba(39,31,22,.12);background:rgba(255,250,242,.6);padding:9px 15px;border-radius:999px;cursor:pointer;min-width:max-content}.waiter-tabs button.active{background:#15130f;color:white}.panel-grid{display:grid;grid-template-columns:1.4fr .8fr;gap:20px}.orders-list,.reservations-list{display:grid;gap:13px}.order-card,.reservation-card{background:#fffaf2;border:1px solid rgba(45,32,18,.09);border-radius:22px;padding:20px}.order-head,.reservation-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;padding-bottom:14px;border-bottom:1px solid rgba(45,32,18,.09)}.order-head h3,.reservation-head h3{margin:0;font-size:20px}.order-meta{color:#8a7e6d;font-size:11px}.status{padding:6px 10px;border-radius:999px;font-size:10px;font-weight:900;background:#eee3d1;color:#785d31}.status.confirmed{background:#dcebdc;color:#376746}.status.preparing{background:#f1e5c7;color:#87631c}.status.done{background:#d9e7ea;color:#336873}.order-items{display:grid;gap:8px;padding:14px 0}.order-item{display:flex;align-items:center;gap:10px}.order-item img{width:48px;height:48px;object-fit:cover;border-radius:9px}.order-item div{flex:1}.order-item strong,.order-item small{display:block}.order-item small{color:#8a7e6d;font-size:10px}.order-note{background:#f2eadf;border-radius:12px;padding:10px 12px;font-size:11px;color:#6f6251;margin-bottom:12px}.order-actions{display:flex;flex-wrap:wrap;gap:8px}.order-actions button{border:0;border-radius:999px;padding:9px 13px;cursor:pointer;font-weight:800;font-size:11px}.confirm{background:#181511;color:white}.prepare{background:#d6ad6d;color:#231b11}.finish{background:#dcebdc;color:#315d3c}.reject{background:#f1dfd7;color:#8b4c38}.side-panel{background:#15130f;color:white;border-radius:25px;padding:25px;height:max-content;position:sticky;top:20px}.side-panel h2{font-size:25px;margin-bottom:4px}.side-panel p{color:rgba(255,255,255,.5);font-size:12px}.side-panel .reservation-card{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.09);margin-top:12px}.side-panel .reservation-head{border-color:rgba(255,255,255,.09)}.side-panel .order-meta{color:rgba(255,255,255,.5)}.side-panel .status{background:#d6ad6d;color:#221a10}.side-panel .order-actions button{background:white;color:#171510}.empty-dashboard{text-align:center;padding:50px;background:#fffaf2;border-radius:22px;color:#817564}.demo-note{font-size:10px;color:#8d806f;margin-top:18px}@media(max-width:850px){body{padding:14px}.waiter-top{align-items:flex-start;flex-direction:column}.waiter-hero{align-items:flex-start;flex-direction:column}.dashboard-stats{grid-template-columns:1fr 1fr}.panel-grid{grid-template-columns:1fr}.side-panel{position:static}.waiter-brand span{display:grid}}
+  </style>
+</head>
+<body>
+  <main class="waiter-shell">
+    <header class="waiter-top">
+      <a class="brand waiter-brand" href="index.html"><img src="assets/logo.jpg" alt="شعار غلوريا"><span><strong>GLORYA</strong><small>WAITER SCREEN</small></span></a>
+      <div class="waiter-top-actions"><button id="refreshBtn" type="button">تحديث البيانات</button><a href="index.html?table=7">فتح منيو الطاولة 7</a></div>
+    </header>
+    <section class="waiter-hero"><div><span class="live-dot">متصل الآن</span><h1>شاشة النادل</h1><p>مراجعة طلبات الطاولات وتأكيدها قبل إرسالها للتحضير.</p></div><strong id="clock"></strong></section>
+    <section class="dashboard-stats">
+      <article class="stat"><span>بانتظار التأكيد</span><strong id="pendingCount">0</strong></article>
+      <article class="stat"><span>مؤكدة</span><strong id="confirmedCount">0</strong></article>
+      <article class="stat"><span>قيد التحضير</span><strong id="preparingCount">0</strong></article>
+      <article class="stat"><span>طلبات الحجز</span><strong id="reservationCount">0</strong></article>
+    </section>
+    <nav class="waiter-tabs" id="waiterTabs"><button class="active" data-filter="الكل">الكل</button><button data-filter="بانتظار التأكيد">بانتظار التأكيد</button><button data-filter="مؤكد">مؤكدة</button><button data-filter="قيد التحضير">قيد التحضير</button><button data-filter="تم التقديم">تم التقديم</button></nav>
+    <section class="panel-grid">
+      <div><div class="orders-list" id="ordersList"></div><div class="empty-dashboard" id="ordersEmpty" hidden>لا توجد طلبات ضمن هذه الحالة.</div></div>
+      <aside class="side-panel"><span class="eyebrow">الحجوزات</span><h2>طلبات اليوم</h2><p>تأكيد أو رفض طلب الحجز بعد التواصل مع العميل.</p><div class="reservations-list" id="reservationsList"></div><div class="demo-note">هذا نموذج Frontend؛ البيانات محفوظة داخل المتصفح لأغراض العرض.</div></aside>
+    </section>
+  </main>
+  <script src="waiter.js"></script>
+</body>
+</html>
